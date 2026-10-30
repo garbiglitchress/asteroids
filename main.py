@@ -32,15 +32,15 @@ def main():
 
     if is_debug==True:
         mode='t'
-        control='k'
+        control='m'
     else:
-        mode=input('Do you want to play Point Attack(P) or Survival(S) or Time Attack(T)?').lower()
+        mode=input('Do you want to play Point Attack(P) or Survival(S) or Time Attack(T) or arcade(A)?').lower()
         control=input('Keyboard controls(K) or Mouse(M) controls?').lower()
-    while mode not in ['p','s', 't']:
+    while mode not in ['p','s', 't', 'a']:
     #while mode not in OPTIONS
-        mode=input('Invalid mode. Please enter P for point attack, T for time attack or S for survival.')
+        mode=input('Invalid mode. Please enter P for point attack, T for time attack, A for arcade or S for survival.').lower()
     while control not in ['k','m']:
-        control=input('Invalid selection. Please enter K for keyboard or M for mouse.')
+        control=input('Invalid selection. Please enter K for keyboard or M for mouse.').lower()
     while play_again:
         score=0
         
@@ -55,6 +55,7 @@ def main():
         multiplier=1
         powerup_timers=[]
         iframe_timer=0
+        if mode=='a'
         score_surface=score_font.render(str(score), False, (0,255,0))
         time_surface = time_font.render(str(total_time), False, (0,255,0))
         
@@ -102,7 +103,7 @@ def main():
             for ast in asteroids:
                 for s in shots:
                     if ast.check_collision(s)==True:
-                        ast.split()
+                        ast.split(RED)
                         score+=ASTEROID_POINTS*multiplier
                         score_surface=score_font.render(str(score), False, (0,255,0))#update score in hud
                         s.kill()
@@ -113,20 +114,6 @@ def main():
                     if mode=='s':
                         is_game_over=True
                         ending_message=f"Game Over! You scored {str(score)}!"
-#                        score_surface=score_font.render(ending_message, False, (0,255,0))
-#                        confirmation_surface=confirmation_font.render('Y to play again, E to end.', False, (0,255,0))
-#                        screen.blit(confirmation_surface, (SCREEN_WIDTH*.5, SCREEN_HEIGHT*.7))
-#                        for ast in asteroids:
-#                            ast.kill()
-                        #del asteroid_field#prevent more asteroids from spawning
-#                        p1.kill()
-#                        keys = pygame.key.get_pressed()
-#                        if keys[pygame.K_y]:
-#                            is_in_infinite=False
-#                        elif keys[pygame.K_e]:
-#                            return
-#                        else:
-#                            pass
                     elif mode!='s':
                         score=int(score*.9)#if not doing survival, just lose points
                         score_surface=score_font.render(str(score), False, (0,255,0))#update score in hud
