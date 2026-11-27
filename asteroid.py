@@ -23,13 +23,11 @@ class Asteroid(CircleShape):
         self.kill()
         if self.radius<ASTEROID_MIN_RADIUS:
             return
-        else:
-            angle=random.uniform(20, 50)
-            new_vector_one=self.velocity.rotate(angle)
-            new_vector_two=self.velocity.rotate(-angle)
-            new_radius=self.radius-ASTEROID_MIN_RADIUS
-            new_asteroid_one=Asteroid(self.position.x, self.position.y, new_radius, color)
-            new_asteroid_two=Asteroid(self.position.x, self.position.y, new_radius, color)
-            new_asteroid_one.velocity=new_vector_one*1.2
-            new_asteroid_two.velocity=new_vector_two*1.2
-            pass
+        angle=random.uniform(20, 50)
+        new_vector_one=self.velocity.rotate(angle)
+        new_vector_two=self.velocity.rotate(-angle)
+        new_radius=self.radius-ASTEROID_MIN_RADIUS
+        new_asteroid_one=Asteroid(self.position.x, self.position.y, new_radius, color)
+        new_asteroid_two=Asteroid(self.position.x, self.position.y, new_radius, color)
+        new_asteroid_one.velocity=new_vector_one*1.2
+        new_asteroid_two.velocity=new_vector_two*1.2
